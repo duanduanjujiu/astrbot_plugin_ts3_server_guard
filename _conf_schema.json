@@ -158,7 +158,8 @@
           "query_password": {
             "description": "ServerQuery 密码",
             "type": "string",
-            "hint": "明文存储；建议使用仅具备查询权限的专用账号，不要直接使用 serveradmin。",
+            "secret": true,
+            "hint": "WebUI 中默认掩码显示（AstrBot 4.28+），但配置文件中仍为明文；建议使用仅具备查询权限的专用账号，不要直接使用 serveradmin。",
             "default": ""
           },
           "virtual_server_id": {

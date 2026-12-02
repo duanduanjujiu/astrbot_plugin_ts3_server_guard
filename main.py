@@ -1,5 +1,14 @@
 """AstrBot TeamSpeak 3 服务器监控插件。
 
+v3.5.1（适配 AstrBot 4.30.0）：
+- 移除已废弃的 ``@register`` 装饰器：AstrBot 3.5.19+ 会自动识别 ``Star`` 子类，
+  插件元数据（name/author/version/desc/repo）以 ``metadata.yaml`` 为准，
+  官方已声明该装饰器将在未来版本移除。
+- ``metadata.yaml`` 补充 4.30 新增的 ``category`` / ``links`` 字段。
+- ``_conf_schema.json`` 的 ``query_password`` 标记 ``secret``，WebUI 默认掩码显示。
+- 协议实现与运行时行为不变；AstrBot 4.30.0 起要求 Python ≥ 3.12，本插件无第三方
+  依赖，已在 4.30.0 容器（Python 3.12）中验证加载、指令注册与命令匹配。
+
 v3.5.0（本轮优化，插件市场上架审查项）：
 - **纯 asyncio ServerQuery 客户端**：移除 py-ts3 与 telnetlib 依赖，协议读写全部
   在事件循环内异步完成；不再压制任何第三方库日志，并且可运行在 Python 3.13+。
@@ -49,7 +58,7 @@ import math
 
 from astrbot.api import AstrBotConfig, logger
 from astrbot.api.event import AstrMessageEvent, filter
-from astrbot.api.star import Context, Star, register
+from astrbot.api.star import Context, Star
 
 from .ts_server_monitor.clients import build_status_client
 from .ts_server_monitor.config import (
@@ -115,15 +124,9 @@ def _command_rest(event: AstrMessageEvent) -> str:
     return parts[1].strip() if len(parts) > 1 else ""
 
 
-# AstrBot 4.27.5 (PyPI wheel): `register` lives in `astrbot.api.star`, not in
-# `astrbot.api.event.filter`. The decorator is marked deprecated but still works.
-@register(
-    "astrbot_plugin_ts3_server_guard",
-    "duanduanjujiu",
-    "TeamSpeak 3 多服务器监控插件",
-    "3.5.0",
-    repo="https://github.com/duanduanjujiu/astrbot_plugin_ts3_server_guard",
-)
+# AstrBot 4.30.0：不再使用已废弃的 ``@register`` 装饰器。AstrBot 会自动识别
+# 继承自 ``Star`` 的插件类，插件元数据（name/author/version/desc/repo）以
+# ``metadata.yaml`` 为准（``register_star`` 自 3.5.19 起废弃，计划在未来移除）。
 class MyPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig | None = None) -> None:
         super().__init__(context)

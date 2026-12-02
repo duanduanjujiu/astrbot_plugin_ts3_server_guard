@@ -4,6 +4,53 @@
 
 ---
 
+## [3.5.1] - 2026-12
+
+适配 AstrBot **4.30.0**（该版本起强制要求 Python ≥ 3.12）。
+
+### 🔎 兼容性核查结论
+
+逐项核对本插件用到的插件 API（`AstrBotConfig` / `logger` / `AstrMessageEvent` /
+`filter.command` / `filter.permission_type` / `Star` / `Context.send_message` /
+`Context.get_platform` / `MessageChain` / `StarTools.get_data_dir`）后确认：
+**4.30.0 没有破坏性变更，v3.5.0 无需修改即可正常加载运行**（实测 v3.5.0 在
+AstrBot 4.30.0 实例中加载成功，监控与通知循环正常启动；v3.5.1 在 4.30.0 容器、
+Python 3.12.16 中完成加载与全量测试）。
+本版本只做面向未来版本的清理与 4.30 新能力的适配：
+
+### 🧹 移除废弃的 `@register` 装饰器
+
+`register_star` 自 AstrBot 3.5.19 起废弃，官方声明将在未来版本移除。插件改为
+依赖 AstrBot 自动识别 `Star` 子类，元数据（name/author/version/desc/repo）以
+`metadata.yaml` 为准，同时消除加载时的 `DeprecationWarning`。
+
+### 🏷️ `metadata.yaml` 适配 4.30 元数据规范
+
+- 新增 `category: integration`（4.30 起插件市场分类，按官方推荐分类表选择）。
+- 新增 `links.homepage` / `links.issues`（4.30 起插件详情页展示项目链接）。
+- `version` 提升到 `3.5.1`，与 `pyproject.toml` 保持一致。
+- `astrbot_version` 仍为 `>=4.10.4`：本次改动不依赖 4.30 专属 API，旧版本
+  AstrBot 会忽略未知的 `category` / `links` 字段，保留更宽的兼容范围。
+
+### 🔒 配置密码掩码
+
+`_conf_schema.json` 中 `server_entries` 模板项的 `query_password` 增加
+`"secret": true`（4.28 起支持），WebUI 默认以密码框展示并支持临时显示；
+配置文件内仍是明文，提示文案已相应说明。
+
+### ✅ 测试
+
+- 全量单元测试 129 项（原有 122 + 新增 7）在 Python 3.11 与
+  `soulter/astrbot:latest`（4.30.0 / Python 3.12.16）容器中均通过。
+- 在 4.30.0 容器中另外验证：插件模块导入无 `DeprecationWarning`、
+  `Star` 子类被自动识别、`metadata.yaml` 通过 4.30 元数据校验、
+  3 个指令 handler 及其 `CommandFilter` / `PermissionTypeFilter` 正常注册、
+  `/ts_push_target <参数>` 的指令匹配通过。
+- 新增 `tests/test_packaging.py`：校验 `metadata.yaml` / `pyproject.toml` /
+  `_conf_schema.json` 的版本一致性与 4.30 元数据字段。
+
+---
+
 ## [3.5.0] - 2026-10
 
 插件市场上架审查整改：移除 py-ts3 依赖，改为纯 asyncio 客户端。

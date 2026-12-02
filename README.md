@@ -5,13 +5,13 @@
 # <div align="center">TeamSpeak 3 Server Guard</div>
 
 <div align="center">
-  <strong>AstrBot TeamSpeak 3 多服务器监控插件（AI 修改版 · v3.5.0）</strong>
+  <strong>AstrBot TeamSpeak 3 多服务器监控插件（AI 修改版 · v3.5.1）</strong>
 </div>
 
 <br>
 
 <div align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v3.5.0-9644F4?style=for-the-badge" alt="Version"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v3.5.1-9644F4?style=for-the-badge" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-E53935?style=for-the-badge" alt="License"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
   <a href="https://github.com/AstrBotDevs/AstrBot"><img src="https://img.shields.io/badge/AstrBot-Compatible-00BFA5?style=for-the-badge&logo=robot&logoColor=white" alt="AstrBot Compatible"></a>
@@ -103,6 +103,17 @@ v3.5.0（无第三方依赖，AI 修改版）：
 - **不再压制第三方库日志**：移除 py-ts3 后插件也不再调整任何第三方 logger 级别，
   所有日志统一走 `astrbot.api.logger`（插件市场上架审查项）。
 - 协议解析、TS3 转义、错误码提示、持久连接/重连、clientlist 降级语义保持不变。
+
+v3.5.1（适配 AstrBot 4.30.0）：
+- 兼容性核查结论：4.30.0 对本插件使用的插件 API 无破坏性变更，**v3.5.0 无需修改即可运行**；
+  实测 v3.5.0 在 AstrBot 4.30.0 实例中正常加载并启动监控，v3.5.1 在 4.30.0 容器
+  （Python 3.12）中通过加载、指令注册、命令匹配与全量单元测试。
+- 移除已废弃的 `@register` 装饰器（AstrBot 3.5.19+ 自动识别 `Star` 子类，
+  元数据以 `metadata.yaml` 为准），消除加载时的 `DeprecationWarning`。
+- `metadata.yaml` 补充 4.30 新增的 `category` / `links` 字段；`query_password`
+  配置项标记 `secret`，WebUI 默认掩码显示。
+- AstrBot 4.30 起运行环境需要 **Python ≥ 3.12**；插件本身无第三方依赖，
+  仍兼容 Python 3.10+（受 `astrbot_version: ">=4.10.4"` 约束）。
 
 消息样式与 minecraft 插件刻意区分：**推送文案为纯文本（无 emoji），带 `━━━` 头尾分隔线**。
 

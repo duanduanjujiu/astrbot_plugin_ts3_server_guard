@@ -1,6 +1,6 @@
 [project]
 name = "astrbot_plugin_ts3_server_guard"
-version = "3.5.0"
+version = "3.5.1"
 description = "TeamSpeak 3 多服务器监控插件（AI 修改版：纯 asyncio ServerQuery 客户端、无第三方依赖、持久连接、并发轮询、查询缓存限频）"
 requires-python = ">=3.10"
 dependencies = []
